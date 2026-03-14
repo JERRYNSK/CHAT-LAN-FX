@@ -11,6 +11,7 @@ public class Client {
     private int port;
     private Socket host;
     public Client(String ip, int port) {
+        //teste
         this.ip = ip;
         this.port = port;
     }
