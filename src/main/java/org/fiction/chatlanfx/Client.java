@@ -46,7 +46,11 @@ public class Client {
         }
         out.close();
         this.host.close();
-
-
+    }
+    public String getIP(){
+        return this.ip;
+    }
+    public int getPort(){
+        return this.port;
     }
 }
