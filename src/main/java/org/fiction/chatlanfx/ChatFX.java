@@ -34,6 +34,7 @@ public class ChatFX {
         primaryStage.setScene(sceneChat);
         btnConfirm.setOnAction(e ->{
             this.user.sendMessage(field.getText());
+            //eita
         });
         getMessage(this.user, text);
 
