@@ -8,60 +8,48 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Scanner;
 
-public class Server {
+public class Server implements Communicator {
     private int port;
     private ServerSocket server;
     private Socket client;
+    private BufferedReader reader;
+    private PrintWriter writer;
     public Server(int port){
         this.port = port;
     }
-    void start(){
+    void connect() {
         try {
-            server = new ServerSocket(this.port);
-            System.out.println("SERVIDOR INICIADO NA PORTA: "+this.port);
+            this.server = new ServerSocket(this.port);
+            System.out.println("server criado");
             this.client = server.accept();
-            System.out.println("CLIENTE CONECTOU-SE!");
-            run();
-        } catch(IOException err){
+            this.writer = new PrintWriter(this.client.getOutputStream(), true);
+            this.reader = new BufferedReader(new InputStreamReader(this.client.getInputStream()));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+    @Override
+    public void sendMessage(String message) {
+        this.writer.println(message);
+        System.out.println("ENVIADO");
+    }
+
+    @Override
+    public String getMessage(){
+        try {
+            //leitura
+            BufferedReader reader;
+            String msn = this.reader.readLine();
+            if (msn != null) {
+               return msn;
+            }
+        } catch (IOException err){
             err.printStackTrace();
         }
-    }
-    private void run() throws IOException {
-        BufferedReader reader;
-        PrintWriter writer;
-        String msn;
-        Scanner scan = new Scanner(System.in);
-        Thread cpuBackwards;
-        PrintWriter writero = new PrintWriter(client.getOutputStream(), true);
-        //escrita(precisa de thread separada)
-
-        cpuBackwards =
-                new Thread(){
-                    public void run() {
-                        while(true) {
-                            if (scan.hasNextLine()) {
-
-                                writero.println("server: "+scan.nextLine());
-                            }
-                        }
-                    }
-                };
-
-        cpuBackwards.start();
-        while(true){
-                //leitura
-                reader = new BufferedReader(new InputStreamReader(this.client.getInputStream()));
-                msn = reader.readLine();
-                if(msn != null){
-                    System.out.println(msn);
-                    if(msn.equals("sair")) break;
-                }
-        }
-    }
-
-    public void stop() throws IOException{
-        this.client.close();
-        this.server.close();
+        return null;
     }
 
 }

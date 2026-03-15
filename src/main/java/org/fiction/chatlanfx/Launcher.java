@@ -62,15 +62,18 @@ public class Launcher extends Application {
 
         btnConfirm.setOnAction(e -> {
             setServer(Integer.parseInt(fieldPORT.getText()));
-        });
 
+            if(server != null) {
+                server.connect();
+                startSceneChat(primaryStage, (Communicator) server);
+            }
+        });
 
     }
     void sceneClient(Stage primaryStage){
-
         StackPane root = new StackPane();
-        TextField fieldIP = new TextField("IP: ");
-        TextField fieldPORT = new TextField("PORT: ");
+        TextField fieldIP = new TextField("192.168.1.51");
+        TextField fieldPORT = new TextField("12000");
         Button btnConfirm = new Button("CONFIRM");
         root.getChildren().add(fieldIP);
         root.getChildren().add(fieldPORT);
@@ -88,11 +91,15 @@ public class Launcher extends Application {
         btnConfirm.setOnAction(e -> {
             setClient(fieldIP.getText(), Integer.parseInt((fieldPORT.getText())));
             if(client != null) {
-                System.out.println("CLIENTE: ip: " + client.getIP() + "\nport: " + client.getPort());
+                client.connect();
+                startSceneChat(primaryStage, (Communicator) client);
             }
         });
     }
-
+    void startSceneChat(Stage stage, Communicator user){
+        ChatFX chat = new ChatFX(user);
+        chat.startScene(stage);
+    }
     void setClient(String ip, int port){
         client = new Client(ip, port);
     }

@@ -6,47 +6,50 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;
 
-public class Client {
+public class Client implements Communicator {
     private String ip;
     private int port;
     private Socket host;
+    private PrintWriter out = null;
+    private BufferedReader reader = null;
     public Client(String ip, int port) {
         //teste
         this.ip = ip;
         this.port = port;
     }
-    void run() throws IOException {
-        Scanner scan = new Scanner(System.in);
-        this.host = new Socket(ip, port);
-        System.out.println("SERVIDOR ENCONTRADO!");
-        final PrintWriter out = new PrintWriter(this.host.getOutputStream(), true);
-        String msn = null;
-
-        //escrita
-        new Thread(){
-            public void run() {
-                while (true) {
-
-                    if (scan.hasNextLine()) {
-                        out.println("cliente: "+scan.nextLine());
-                    }
-                }
-            }
-        }.start();
-
-        while(true){
-
-            //leitura
-            BufferedReader reader = new BufferedReader(new InputStreamReader(this.host.getInputStream()));
-            msn = reader.readLine();
-            if(msn != null) {
-                System.out.println(msn);
-                if("sair".equals(msn)) break;
-            }
+    public void connect(){
+        try {
+            this.host = new Socket(this.ip, this.port);
+            this.out = new PrintWriter(this.host.getOutputStream(), true);
+            this.reader = new BufferedReader(new InputStreamReader(this.host.getInputStream()));
+            System.out.println("SERVIDOR ENCONTRADO");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-        out.close();
-        this.host.close();
+
     }
+    @Override
+    public String getMessage(){
+        try {
+            //leitura
+            String msn = this.reader.readLine();
+            if (msn != null) {
+                return msn;
+            }
+
+        } catch(IOException err){
+            err.printStackTrace();
+        }
+
+        return null;
+    }
+    @Override
+    public void sendMessage(String message){
+        this.out.println(message);
+        System.out.println("ENVIADO");
+
+    }
+
     public String getIP(){
         return this.ip;
     }
