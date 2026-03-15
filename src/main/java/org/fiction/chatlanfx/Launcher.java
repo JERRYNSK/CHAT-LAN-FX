@@ -50,7 +50,7 @@ public class Launcher extends Application {
     }
     void sceneServer(Stage primaryStage){
         StackPane root = new StackPane();
-        TextField fieldPORT = new TextField("PORT");
+        TextField fieldPORT = new TextField("12000");
         Button btnConfirm = new Button("CONFIRM");
         root.getChildren().add(fieldPORT);
         root.getChildren().add(btnConfirm);
