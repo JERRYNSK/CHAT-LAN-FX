@@ -46,8 +46,8 @@ public class ChatFX {
         root.setTop(chatMessages);
 
 
-        chatMessages.getItems().add(new Label("OLA"));
-        chatMessages.getItems().add(new Label("MUNDO"));
+        chatMessages.getItems().add(new Label(""));
+
 
 
 
@@ -56,7 +56,7 @@ public class ChatFX {
 
 
         //start view
-        Scene sceneChat = new Scene(root, 400, 300);
+        Scene sceneChat = new Scene(root, 400, 700);
 
         primaryStage.setScene(sceneChat);
         btnConfirm.setOnAction(e ->{

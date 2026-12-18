@@ -6,6 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.text.ParseException;
@@ -50,21 +51,26 @@ public class Launcher extends Application {
     }
     void sceneServer(Stage primaryStage){
         StackPane root = new StackPane();
+        Text msn = new Text("SERVIDOR CRIADO NO SEU IP. ESCOLHA UMA PORTA");
         TextField fieldPORT = new TextField("12000");
         Button btnConfirm = new Button("CONFIRM");
         root.getChildren().add(fieldPORT);
         root.getChildren().add(btnConfirm);
+        root.getChildren().add(msn);
 
         //location
         root.getChildren().get(1).setTranslateY(50);
+        root.getChildren().get(2).setTranslateY(-30);
         Scene sceneServer = new Scene(root, 400, 300);
         primaryStage.setScene(sceneServer);
 
         btnConfirm.setOnAction(e -> {
-            setServer(Integer.parseInt(fieldPORT.getText()));
+            setServer(Integer.parseInt(fieldPORT.getText()) );
 
             if(server != null) {
                 server.connect();
+                Text mscCharge = new Text("CARREGANDO");
+                root.getChildren().add(mscCharge);
                 startSceneChat(primaryStage, (Communicator) server);
             }
         });
@@ -72,7 +78,7 @@ public class Launcher extends Application {
     }
     void sceneClient(Stage primaryStage){
         StackPane root = new StackPane();
-        TextField fieldIP = new TextField("192.168.1.51");
+        TextField fieldIP = new TextField("localhost");
         TextField fieldPORT = new TextField("12000");
         Button btnConfirm = new Button("CONFIRM");
         root.getChildren().add(fieldIP);
@@ -101,7 +107,7 @@ public class Launcher extends Application {
         chat.startScene(stage);
     }
     void setClient(String ip, int port){
-        client = new Client(ip, port);
+        client = new Client(ip, port, "Jerry");
     }
     void setServer(int port){
         server = new Server(port);

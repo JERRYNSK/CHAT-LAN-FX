@@ -7,22 +7,24 @@ import java.net.Socket;
 import java.util.Scanner;
 
 public class Client implements Communicator {
+    private String nome;
     private String ip;
     private int port;
     private Socket host;
     private PrintWriter out = null;
     private BufferedReader reader = null;
-    public Client(String ip, int port) {
+    public Client(String ip, int port, String nome) {
         //teste
         this.ip = ip;
         this.port = port;
+        this.nome = nome;
     }
     public void connect(){
         try {
-            this.host = new Socket(this.ip, this.port);
-            this.out = new PrintWriter(this.host.getOutputStream(), true);
-            this.reader = new BufferedReader(new InputStreamReader(this.host.getInputStream()));
-            System.out.println("SERVIDOR ENCONTRADO");
+                this.host = new Socket(this.ip, this.port);
+                this.out = new PrintWriter(this.host.getOutputStream(), true);
+                this.reader = new BufferedReader(new InputStreamReader(this.host.getInputStream()));
+                sendMessage(nome+" entrou no chat");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -32,7 +34,7 @@ public class Client implements Communicator {
     public String getMessage(){
         try {
             //leitura
-            String msn = this.reader.readLine();
+            String msn = reader.readLine();
             if (msn != null) {
                 return msn;
             }
@@ -55,5 +57,11 @@ public class Client implements Communicator {
     }
     public int getPort(){
         return this.port;
+    }
+    public void setNome(String name){
+        nome = name;
+    }
+    public String getNome(){
+        return nome;
     }
 }
