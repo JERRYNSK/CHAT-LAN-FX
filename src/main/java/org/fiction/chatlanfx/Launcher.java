@@ -110,6 +110,6 @@ public class Launcher extends Application {
         client = new Client(ip, port, "Jerry");
     }
     void setServer(int port){
-        server = new Server(port);
+        server = new Server(port, "cucabeludo");
     }
 }

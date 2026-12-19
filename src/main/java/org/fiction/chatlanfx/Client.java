@@ -47,7 +47,7 @@ public class Client implements Communicator {
     }
     @Override
     public void sendMessage(String message){
-        this.out.println(message);
+        this.out.println(getNome() + ": "+message);
         System.out.println("ENVIADO");
 
     }
@@ -61,6 +61,7 @@ public class Client implements Communicator {
     public void setNome(String name){
         nome = name;
     }
+    @Override
     public String getNome(){
         return nome;
     }

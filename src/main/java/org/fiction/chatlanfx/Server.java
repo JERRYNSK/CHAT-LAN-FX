@@ -6,17 +6,18 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.Scanner;
 
 public class Server implements Communicator {
+    private String nome;
     private int port;
     private ServerSocket server;
     private Socket client;
     private BufferedReader reader;
     private PrintWriter writer;
 
-    public Server(int port){
+    public Server(int port, String name){
         this.port = port;
+        nome = name;
     }
     void connect() {
             Thread clientsConnection = null;
@@ -44,14 +45,14 @@ public class Server implements Communicator {
 
     @Override
     public void sendMessage(String message) {
-        this.writer.println(message);
+        this.writer.println(getNome() + ": "+message);
         System.out.println("ENVIADO");
     }
 
     @Override
     public String getMessage(){
         try {
-            String msn = this.reader.readLine();
+            String msn = reader.readLine();
             if (msn != null) {
                return msn;
             }
@@ -59,6 +60,10 @@ public class Server implements Communicator {
             err.printStackTrace();
         }
         return null;
+    }
+    @Override
+    public String getNome(){
+        return nome;
     }
 
 }
